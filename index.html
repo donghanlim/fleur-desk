@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꽃주문 통역사 | FLEUR GEEK</title>
+<style>
+*{box-sizing:border-box}
+:root{--green:#174c3c;--deep:#103b30;--mint:#e7f2e9;--bg:#f5f6f3;--ink:#22352d;--sub:#7a877e;--line:#e1e7e1;--red:#ae542c;--white:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.35px}
+button,input,select,textarea{font:inherit;letter-spacing:inherit}
+button{border:0;background:none;cursor:pointer;color:inherit;transition:.18s}
+button:hover{filter:brightness(.95);transform:translateY(-1px)}
+button:disabled{cursor:not-allowed;opacity:.45;transform:none}
+input,textarea,select{width:100%;border:1px solid #dce4dd;background:#fff;border-radius:9px;padding:11px 12px;outline:none;color:var(--ink);min-width:0}
+input:focus,textarea:focus,select:focus{border-color:#528c72;box-shadow:0 0 0 3px #e8f2ec}
+textarea{resize:vertical;min-height:100px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:27px;font-weight:750;letter-spacing:-1.2px}
+h2{font-size:19px;letter-spacing:-.7px}
+h3{font-size:16px}
+small,.sub{color:var(--sub);font-size:12px}
+.sidebar{width:224px;background:var(--deep);position:fixed;top:0;bottom:0;left:0;color:#fff;padding:30px 16px;display:flex;flex-direction:column;z-index:10}
+.brand{padding:0 9px 34px;display:flex;align-items:center;gap:11px}
+.brandmark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#ffffff17;font-size:28px;color:#ecddaa}
+.brand b{font-size:18px;letter-spacing:-.8px;display:block}
+.brand small{color:#a6c6b5;font-size:10px;letter-spacing:2.1px}
+.navlabel{color:#82aa97;padding:0 15px;margin:10px 0;font-size:10px;letter-spacing:1.3px}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav button{color:#c2d5ca;text-align:left;padding:13px 14px;display:flex;align-items:center;gap:13px;border-radius:10px;white-space:nowrap;font-weight:500}
+.nav button.active{background:#ffffff1c;color:white;font-weight:700}
+.nav button:hover{background:#ffffff10}
+.nav svg{width:19px;height:19px;flex-shrink:0}
+.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:20px 8px 0}
+.sidebottom p{font-size:13px;font-weight:600}
+.sidebottom small{color:#a3c7b4}
+.sidebottom button{color:#d3e6da;font-size:12px;padding:10px 0}
+main{margin-left:224px;padding:32px 38px 60px;max-width:1700px}
+.flex{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wrap{flex-wrap:wrap}
+.top{margin-bottom:26px}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:700;color:#71937e;margin-bottom:5px}
+.btn{background:var(--green);color:#fff;font-weight:650;border-radius:9px;padding:11px 17px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn.outline{background:#fff;color:var(--green);border:1px solid #d6e2d9}
+.btn.soft{background:#e6f1e9;color:#1e6044}
+.btn.danger{background:#fff0ec;color:#a44731}
+.btn.sm{padding:7px 12px;font-size:12px}
+.link{color:#397459;font-size:12px;font-weight:650}
+.hero{position:relative;overflow:hidden;background:#deecdf;border-radius:18px;min-height:214px;padding:31px 34px;display:flex;align-items:center;margin-bottom:22px}
+.hero-text{position:relative;z-index:2;max-width:70%}
+.hero h2{font-size:26px;line-height:1.4;color:#194d38;margin:8px 0;letter-spacing:-1.1px}
+.hero p{font-size:13px;color:#52725f;margin-bottom:19px}
+.hero svg{position:absolute;right:0;bottom:-15px;height:112%;width:38%;min-width:250px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;background:var(--mint);color:#32714d;font-size:11px;font-weight:700;white-space:nowrap}
+.tag.warn{background:#fff0de;color:#a66b23}
+.tag.red{background:#fce8e2;color:#a4482e}
+.tag.gray{background:#eef1ef;color:#77837b}
+.tag.blue{background:#e9f0fb;color:#426896}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:0 0 22px}
+.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 3px #243f3002}
+.metric{padding:20px;position:relative}
+.metric .num{font-size:30px;font-weight:750;line-height:1.25;margin:8px 0;letter-spacing:-1.4px}
+.metric .num span{font-size:13px;font-weight:500;margin-left:4px;color:#819087}
+.metric .ico{position:absolute;right:16px;top:17px;background:#eef5ef;color:#457c5c;border-radius:10px;width:34px;height:34px;display:grid;place-items:center}
+.ico svg{width:18px;height:18px}
+.metric .label{font-size:13px;color:#66776e;font-weight:600}
+.panel{padding:23px;min-width:0}
+.panelhead{margin-bottom:20px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.listrow{display:flex;gap:12px;align-items:center;width:100%;padding:17px 0;border-top:1px solid #edf0ed;text-align:left}
+.listrow:hover{background:#f8faf7;transform:none}
+.avatar{width:42px;height:42px;border-radius:13px;background:#e6f2e7;color:#437a50;display:grid;place-items:center;font-weight:750;flex-shrink:0;font-size:15px}
+.avatar.kakao{background:#fff3ba;color:#695422}
+.avatar.phone{background:#e7eef8;color:#5c7397}
+.grow{flex:1;min-width:0}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.right{text-align:right;flex-shrink:0}
+.listrow .sub{margin-top:3px}
+.stockbar{margin:18px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;margin-right:7px;border:1px solid #0000000b;flex-shrink:0}
+.bar{height:8px;border-radius:9px;background:#f0f3ef;margin-top:8px;overflow:hidden}
+.bar div{height:100%;border-radius:9px;transition:width .3s}
+.notice{padding:14px 16px;background:#f1f6f0;border:1px solid #e1ebde;border-radius:10px;color:#43644d;margin-top:15px;font-size:13px}
+.notice.warn{background:#fff7e9;color:#976326;border-color:#f4e3c9}
+.notice.red{background:#fff1ed;color:#a14d35;border-color:#f6d7ca}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>span,.field>label{font-size:12px;color:#52675a;font-weight:650}
+.full{grid-column:1/-1}
+.mt{margin-top:18px}
+.mb{margin-bottom:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+th{background:#f5f7f4;color:#74847a;font-size:12px;padding:13px;font-weight:600}
+td{padding:15px 13px;border-bottom:1px solid #eef1ed;font-size:13px}
+td input{min-width:75px;max-width:100px;padding:7px 9px}
+.empty{text-align:center;color:#859287;padding:35px 15px}
+.modalback{position:fixed;inset:0;background:#0c281e66;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(3px)}
+.modalback.open{display:flex}
+.modal{width:min(1060px,100%);background:#fff;border-radius:20px;max-height:94vh;overflow:auto;box-shadow:0 20px 70px #102e2330}
+.modal.narrow{width:min(620px,100%)}
+.modalheader{padding:21px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;background:white}
+.modalbody{padding:24px}
+.close{font-size:24px;background:#f2f5f1;border-radius:9px;line-height:32px;width:34px}
+.consult{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px}
+.chat{background:#f4f6f3;border-radius:14px;padding:17px;min-height:260px;max-height:430px;overflow:auto;display:flex;flex-direction:column;gap:14px;margin-top:13px}
+.bubble{padding:12px 15px;background:#fff;border-radius:3px 14px 14px 14px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #e6ece6}
+.bubble.mine{background:var(--green);color:#fff;border-radius:14px 3px 14px 14px;align-self:flex-end}
+.chip{border:1px solid #d8e4d7;background:#fff;padding:7px 12px;border-radius:20px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;margin:3px 4px 3px 0}
+.checkpanel{padding:17px;background:#edf6ed;border-radius:13px;margin-bottom:20px}
+.checkpanel.lack{background:#fff4e3;color:#8b5625}
+.checkpanel .big{font-size:20px;font-weight:750}
+.reply{padding:13px;background:#f7f8f5;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
+.upload{border:1.5px dashed #b6cbbc;border-radius:14px;background:#f7faf6;padding:23px}
+audio{width:100%;margin-top:14px}
+.channel{display:flex;gap:15px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff;align-items:center}
+.money{font-size:28px;font-weight:750;letter-spacing:-1px}
+.toast{position:fixed;bottom:27px;left:50%;transform:translateX(-50%);z-index:100;background:#163f31;color:#fff;padding:13px 23px;border-radius:12px;box-shadow:0 8px 30px #102e2328;display:none;max-width:90vw;white-space:pre-wrap}
+.mobilebrand{display:none}
+.muted{color:var(--sub)}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#storageNotice:empty{display:none}
+@media(max-width:1100px){
+.sidebar{width:195px;padding:25px 11px}.brand{gap:7px}.brand b{font-size:16px}main{margin-left:195px;padding:25px}.dashboard{grid-template-columns:1fr}.metric{padding:15px}.metric .ico{display:none}.hero h2{font-size:23px}
+}
+@media(max-width:760px){
+.sidebar{position:static;width:100%;padding:13px 15px;display:block}.brand{padding:0 0 12px}.brandmark{height:33px;width:33px}.brand small{font-size:9px}.sidebottom,.navlabel{display:none}.nav{flex-direction:row;overflow-x:auto}.nav button{font-size:12px;padding:9px 11px;gap:6px}.nav svg{width:15px;height:15px}
+main{margin-left:0;padding:20px 15px 45px}.top{margin-bottom:18px}h1{font-size:23px}.metrics{grid-template-columns:1fr 1fr;gap:10px}.hero{padding:23px 20px;min-height:210px}.hero h2{font-size:21px}.hero-text{max-width:90%}.hero svg{opacity:.28;right:-65px}.hero p{font-size:12px}.panel{padding:17px}.listrow{gap:8px}.avatar{width:35px;height:35px}.metric .num{font-size:26px}.consult{grid-template-columns:1fr}.modalback{padding:7px}.modal{max-height:97vh}.modalbody{padding:16px}.modalheader{padding:15px}.formgrid{gap:11px}.btn{padding:10px 13px}.chat{min-height:140px;max-height:270px}.eyebrow{font-size:9px}.top .sub{font-size:11px}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="brand"><div class="brandmark">✿</div><div><b>꽃주문 통역사</b><small>FLEUR GEEK</small></div></div>
+<div class="navlabel">WORKSPACE</div>
+<nav class="nav" id="nav"></nav>
+<div class="sidebottom">
+<p>플레라플레로</p>
+<small>두번째 이야기 · 시연 매장</small><br>
+<button onclick="go('backup')">↗ 데이터 백업 및 관리</button>
+</div>
+</aside>
+<main>
+<div class="top between">
+<div><div class="eyebrow">FLEUR GEEK / WORKSPACE</div><h1 id="pageTitle">운영 대시보드</h1><div class="sub" id="today"></div></div>
+<div class="flex wrap"><button class="btn outline" onclick="go('backup')">↓ 백업</button><button class="btn" onclick="newConsult()">＋ 새 상담</button></div>
+</div>
+<div id="storageNotice"></div>
+<div id="app"></div>
+</main>
+<div class="modalback" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const sourceCode='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('ko-KR')+'원';
+const key='fleur-geek-mvp-v1';
+const icons={
+home:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+chart:'<path d="M3 3v18h18M7 16v-5m5 5V5m5 11V9"/>',
+stock:'<path d="M12 22V10M12 18Q3 18 3 11Q12 11 12 18M12 15Q21 15 21 8Q12 8 12 15"/><circle cx="12" cy="6" r="4"/>',
+ledger:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 8h7M9 12h7M9 16h5M3 7h3M3 12h3M3 17h3"/>',
+phone:'<path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q-1 3-5 2Q5 18 3 7Q2 4 5 3Z"/>',
+channel:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
+backup:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+chat:'<path d="M4 3h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-6 3V5a2 2 0 0 1 1-2Z"/><path d="M7 9h10M7 13h7"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+alert:'<path d="M12 3 2 21h20ZM12 9v5m0 3v.5"/>'};
+function icon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[k]||icons.home}</svg>`}
+const menus=[['home','운영 대시보드'],['chart','통계 / 리포트'],['stock','꽃 재고'],['ledger','주문 장부'],['phone','전화 녹음 접수'],['channel','채널 연결'],['backup','백업 / 설정']];
+const palette={'노랑':'#edc755','분홍':'#e7a5b4','화이트':'#dddcd2','레드':'#c76c69','보라':'#ad9acc','주황':'#eba269','블루':'#86b1d6','그린':'#84ac7b'};
+const products=['꽃다발','꽃바구니','꽃상자','한 송이'];
+const channels=['네이버 톡톡','카카오톡','전화','방문','인스타그램','기타'];
+const sample='노란 꽃으로 5만원치 꽃다발 해주세요. 내일 오후 3시에 픽업할게요. 카드는 필요 없어요.';
+const phoneSample='분홍색 장미로 5만원어치 꽃다발 부탁드려요. 내일 오후 3시에 픽업할게요. 카드는 필요 없어요.';
+const pad=n=>String(n).padStart(2,'0');
+function kdate(){return new Date(Date.now()+9*3600000)}
+function dateStr(offset=0){let d=kdate();d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10)}
+function ktime(){return kdate().toISOString().slice(0,16)}
+function pretty(t){return t?String(t).replace('T',' '):'미정'}
+function production(t,mins=60){if(!t)return '';let d=new Date(t+'Z');if(isNaN(d))return '';return new Date(d.getTime()-mins*60000).toISOString().slice(0,16)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
+function seed(){
+let stock=[['노랑','장미',3],['노랑','튤립',2],['분홍','장미',12],['분홍','리시안셔스',4],['화이트','장미',6],['화이트','거베라',4],['레드','장미',2],['보라','튤립',9]].map(([color,flower,qty])=>({id:id(),color,flower,qty}));
+let item={id:'FL-0006',name:'김하늘',channel:'네이버 톡톡',raw:sample,created:ktime(),status:'상담 중',messages:[{mine:false,text:sample}],product:'꽃다발',budget:50000,color:'노랑',flower:'',method:'픽업',time:dateStr(1)+'T15:00',work:dateStr(1)+'T14:00',card:'없음',address:'',memo:'',count:0};
+let second={...item,id:'FL-0005',name:'이봄',channel:'카카오톡',raw:'생일 선물로 분홍 꽃다발 3만원 정도 가능할까요?',messages:[{mine:false,text:'생일 선물로 분홍 꽃다발 3만원 정도 가능할까요?'}],budget:30000,color:'분홍',method:'',time:'',work:'',card:''};
+return {version:1,revision:0,seq:6,stock,consults:[item,second],orders:[],rules:{'꽃다발':8,'꽃바구니':10,'꽃상자':7,'한 송이':1},lead:60};
+}
+let persistent=true;
+function load(){try{let s=localStorage.getItem(key);return s?JSON.parse(s):null}catch(e){persistent=false;return null}}
+let state=load()||seed();
+let page='home',draft=null,toastTimer,voiceURL='',voiceText='',voiceName='',pendingText='';
+function warning(){
+$('storageNotice').innerHTML=persistent?'':'<div class="notice warn mb">현재 환경은 브라우저 영구 저장을 지원하지 않습니다. 창을 닫기 전에 JSON 백업을 내려받으세요.</div>';
+}
+function save(){
+state.revision=(state.revision||0)+1;
+try{localStorage.setItem(key,JSON.stringify(state));persistent=true}catch(e){persistent=false}
+warning();
+}
+if(!load())save();
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function selectOptions(list,val,placeholder='선택해 주세요'){return (placeholder!==null?`<option value="">${esc(placeholder)}</option>`:'')+list.map(x=>`<option value="${esc(x)}" ${x===val?'selected':''}>${esc(x)}</option>`).join('')}
+function dot(c){return `<i class="dot" style="background:${palette[c]||'#abc5ac'}"></i>`}
+function closeModal(){$('overlay').classList.remove('open');$('modal').innerHTML='';draft=null;document.body.style.overflow=''}
+function modal(title,body,narrow=false){
+$('modal').className='modal'+(narrow?' narrow':'');
+$('modal').innerHTML=`<div class="modalheader between"><h2>${title}</h2><button class="close" aria-label="닫기" onclick="closeModal()">×</button></div><div class="modalbody">${body}</div>`;
+$('overlay').classList.add('open');document.body.style.overflow='hidden'
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function go(p){
+if(page==='phone'&&$('voiceText')){voiceText=$('voiceText').value;voiceName=$('voiceName').value}
+page=p;closeModal();render();window.scrollTo(0,0)
+}
+function render(){
+$('nav').innerHTML=menus.map(([k,v])=>`<button class="${k===page?'active':''}" onclick="go('${k}')">${icon(k)}${v}</button>`).join('');
+$('pageTitle').textContent=menus.find(m=>m[0]===page)[1];
+$('today').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date())+' · 플레라플레로';
+warning();
+$('app').innerHTML=({home:dashboard,stock:stockPage,ledger:ledgerPage,phone:phonePage,channel:channelPage,chart:chartPage,backup:backupPage})[page]();
+}
+function amount(o){
+if(o.count>0)return Number(o.count);
+if(o.product==='한 송이')return 1;
+if(!o.product||!o.budget)return 0;
+return Math.max(1,Math.ceil(o.budget*(state.rules[o.product]||8)/50000))
+}
+function plan(o,c=o.color){
+let required=amount(o),left=required;
+const items=state.stock.filter(s=>s.color===c&&(!o.flower||s.flower===o.flower));
+const available=items.reduce((n,s)=>n+s.qty,0);
+let take=[];
+for(const s of items){let q=Math.min(left,s.qty);if(q>0){take.push({id:s.id,color:s.color,flower:s.flower,qty:q});left-=q}}
+return {required,available,take,left,items}
+}
+function missing(o){
+let m=[];
+if(!o.product)m.push('상품 종류');
+if(!Number.isSafeInteger(o.budget)||o.budget<1)m.push('예산');
+if(!o.color)m.push('희망 색상');
+if(!o.method)m.push('수령 방법');
+if(!o.time)m.push('수령 일시');
+if(!o.work)m.push('제작 일시');
+if(o.method==='배달'&&!o.address.trim())m.push('배달 주소');
+if(!o.card.trim())m.push('카드 문구 여부');
+return m
+}
+function issue(o){
+if(missing(o).length)return '조건 확인';
+if(o.time<ktime())return '일정 확인';
+if(o.work>o.time)return '일정 확인';
+if(plan(o).left>0)return '재고 부족';
+return '확정 가능'
+}
+function statusTag(o){
+let s=o.status==='상담 중'?issue(o):o.status;
+return `<span class="tag ${s==='재고 부족'?'red':s==='조건 확인'||s==='일정 확인'?'warn':s==='취소'?'gray':''}">${esc(s)}</span>`
+}
+function metric(title,n,unit,sub,ic){return `<div class="metric"><div class="ico">${icon(ic)}</div><div class="label">${title}</div><div class="num">${n}<span>${unit}</span></div><small>${sub}</small></div>`}
+function groupStock(){
+let groups={};
+for(let s of state.stock)groups[s.color]=(groups[s.color]||0)+s.qty;
+return groups
+}
+function bars(){
+let g=groupStock(),max=Math.max(1,...Object.values(g));
+return Object.entries(g).map(([c,q])=>`<div class="stockbar"><div class="between"><b>${dot(c)}${esc(c)}</b><span>${q}송이</span></div><div class="bar"><div style="width:${q/max*100}%;background:${palette[c]||'#94b69a'}"></div></div></div>`).join('')||'<div class="empty">등록된 꽃이 없습니다.</div>'
+}
+function art(){
+return `<svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+<circle cx="201" cy="130" r="122" fill="#eaf2e5"/>
+<g stroke="#578462" stroke-width="3" fill="none"><path d="M172 255Q148 152 89 84M174 254Q181 156 186 62M166 253Q203 156 258 94M175 245Q122 174 126 126M177 252Q215 190 235 146"/></g>
+<g fill="#81a888"><path d="M155 193Q98 188 78 143Q141 145 155 193"/><path d="M188 190Q190 144 237 151Q224 185 188 190"/><path d="M191 157Q191 111 224 100Q228 136 191 157"/><path d="M166 156Q127 147 141 102Q165 114 166 156"/></g>
+${[[89,84,1,'#e7b958'],[184,65,1.18,'#e5a4aa'],[260,91,.83,'#fffaf0'],[126,128,.79,'#fffdf1'],[233,139,.95,'#d98992']].map(([x,y,s,c])=>`<g transform="translate(${x},${y}) scale(${s})">${Array.from({length:7},(_,i)=>`<ellipse cx="0" cy="-19" rx="15" ry="23" transform="rotate(${i*360/7})" fill="${c}" stroke="#ffffff42"/>`).join('')}<circle r="13" fill="#e0a74e"/><circle r="7" fill="#f4d58c"/></g>`).join('')}
+<path d="M96 174L185 254L269 164L181 204Z" fill="#d4bd96"/><path d="M96 174L181 204L185 254Z" fill="#f1e1c4"/><path d="M269 164L181 204L185 254Z" fill="#e9d6b4"/><path d="M144 218Q186 227 222 212" fill="none" stroke="#35664c" stroke-width="5"/><path d="M183 223Q144 200 149 221Q153 232 183 223Q215 197 215 217Q211 229 183 223" fill="none" stroke="#35664c" stroke-width="4"/>
+</svg>`
+}
+function dashboard(){
+let active=state.consults.filter(o=>o.status==='상담 중');
+let orders=state.orders.filter(o=>o.status!=='취소');
+let shortage=active.filter(o=>o.color&&amount(o)&&plan(o).left>0);
+let pending=active.filter(o=>issue(o)!=='확정 가능');
+return `<div class="hero"><div class="hero-text"><div class="eyebrow">FLOWER ORDER ASSISTANT</div><h2>“노란 꽃으로 5만원치 해주세요.”</h2><p>상담 내용을 정리하고, 재고에 맞는 꽃 구성을 제안해 드려요.</p><button class="btn" onclick="demo()">상담 시연 시작　→</button></div>${art()}</div>
+<div class="metrics">
+${metric('전체 상담',state.consults.length,'건','등록된 누적 상담','chat')}
+${metric('확인 필요',pending.length,'건','주문 조건 및 재고 확인','alert')}
+${metric('확정 주문',orders.length,'건','취소 제외 누적 주문','check')}
+${metric('제작 재고 부족',shortage.length,'건','재고가 부족한 상담','stock')}
+</div>
+<div class="dashboard">
+<div class="panel">
+<div class="panelhead between"><h2>최근 상담 <small>${active.length}건 진행 중</small></h2><button class="link" onclick="newConsult()">＋ 상담 등록</button></div>
+<input id="search" placeholder="고객명, 상담 번호, 주문 내용 검색" oninput="filterConsults(this.value)" style="margin-bottom:12px">
+<div id="consultList">${consultRows(state.consults)}</div>
+</div>
+<div class="stack">
+<div class="panel"><div class="between panelhead"><h2>색상별 꽃 재고</h2><button class="link" onclick="go('stock')">재고 관리 →</button></div>${bars()}
+<div class="notice">총 <b>${state.stock.reduce((n,s)=>n+s.qty,0)}송이</b> 보유 중<br>주문 확정 시 사용량이 자동 차감됩니다.</div></div>
+<div class="panel"><div class="between panelhead"><h2>오늘의 제작 일정</h2><button class="link" onclick="go('ledger')">장부 →</button></div>${orders.filter(o=>o.work?.startsWith(dateStr())&&o.status!=='전달 완료').sort((a,b)=>a.work.localeCompare(b.work)).map(o=>`<div class="listrow"><b>${esc(o.work.slice(11))}</b><div class="grow">${esc(o.name)} · ${esc(o.product)}</div>${statusTag(o)}</div>`).join('')||'<div class="empty">오늘 예정된 제작이 없습니다.</div>'}</div>
+</div></div>`
+}
+function consultRows(list){
+return list.map(o=>`<button class="listrow" onclick="openConsult('${o.id}')"><div class="avatar ${o.channel==='카카오톡'?'kakao':o.channel==='전화'?'phone':''}">${esc(o.name?.slice(0,1)||'고')}</div><div class="grow"><div class="flex wrap"><b>${esc(o.name)}</b><small>${esc(o.channel)}</small></div><div class="truncate sub">${esc(o.raw)}</div><small>${esc(o.id)} · ${esc(pretty(o.created))}</small></div><div class="right"><b>${o.budget?money(o.budget):'금액 미정'}</b><div>${statusTag(o)}</div></div></button>`).join('')||'<div class="empty">상담 내역이 없습니다.</div>'
+}
+function filterConsults(q){$('consultList').innerHTML=consultRows(state.consults.filter(o=>[o.name,o.id,o.raw,o.channel].join(' ').includes(q)))}
+function demo(){
+let o=state.consults.find(o=>o.id==='FL-0006'&&o.status==='상담 중');
+if(o)openConsult(o.id);else newConsult(sample,'시연 고객','네이버 톡톡')
+}
+function extract(text){
+let t=text.replace(/,/g,'');
+let result={};
+const colors=[['노랑',/노란|노랑|노랗|옐로|황색/],['분홍',/분홍|핑크|연핑크/],['화이트',/흰색|흰\s*꽃|하얀|화이트|백색|흰\s*장미/],['레드',/빨간|빨강|붉은|레드/],['보라',/보라|퍼플/],['주황',/주황|오렌지/],['블루',/파란|파랑|블루/],['그린',/초록|그린/]];
+for(let [c,r] of colors)if(r.test(t)){result.color=c;break}
+let f=[...new Set([...state.stock.map(s=>s.flower),'장미','튤립','거베라','카네이션','프리지아','백합','해바라기','안개꽃','수국','리시안셔스','작약','국화','라넌큘러스'])].sort((a,b)=>b.length-a.length).find(x=>t.includes(x));
+if(f)result.flower=f;
+if(/바구니/.test(t))result.product='꽃바구니';
+else if(/꽃상자|플라워박스|꽃박스/.test(t))result.product='꽃상자';
+else if(/한\s*송이/.test(t))result.product='한 송이';
+else if(/다발|부케/.test(t))result.product='꽃다발';
+let ma=t.match(/(\d+(?:\.\d+)?)\s*만(?:\s*(\d+)\s*천)?\s*원?/);
+let won=t.match(/(\d{3,})\s*원/);
+let thousand=t.match(/(\d+)\s*천\s*원/);
+let ko=t.match(/([일이삼사오육칠팔구십])\s*만\s*원/);
+if(ma)result.budget=Math.round(Number(ma[1])*10000+Number(ma[2]||0)*1000);
+else if(won)result.budget=+won[1];
+else if(ko)result.budget='영일이삼사오육칠팔구십'.indexOf(ko[1])*10000;
+else if(thousand)result.budget=+thousand[1]*1000;
+let cnt=t.match(/(\d+)\s*송이/);if(cnt)result.count=+cnt[1];
+if(/픽업|찾으러|찾아갈|방문|직접\s*수령/.test(t))result.method='픽업';
+else if(/배달|배송|보내\s*주세요|퀵/.test(t))result.method='배달';
+let addr=t.match(/(?:주소|배달지)\s*[:：]\s*([^\n,.]+)/);if(addr)result.address=addr[1].trim();
+if(/카드.{0,12}(없|필요\s*없|안\s*해|빼|안\s*할|생략|괜찮)|문구.{0,6}(없|생략)/.test(t))result.card='없음';
+else {let card=t.match(/(?:카드\s*문구|카드에|문구는|문구)\s*[:：]?\s*["“']?([^"'”\n.!?]+)/);if(card)result.card=card[1].trim()}
+let day='';
+if(/모레/.test(t))day=dateStr(2);
+else if(/내일/.test(t))day=dateStr(1);
+else if(/오늘|금일/.test(t))day=dateStr();
+let dm=t.match(/(?:(20\d{2})\s*(?:년|[-./])\s*)?(\d{1,2})\s*(?:월|[-./])\s*(\d{1,2})\s*일?/);
+if(dm){
+let y=dm[1]||dateStr().slice(0,4);let d=y+'-'+pad(dm[2])+'-'+pad(dm[3]);
+if(!dm[1]&&d<dateStr())d=(+y+1)+'-'+pad(dm[2])+'-'+pad(dm[3]);day=d;
+}
+let tm=t.match(/(오전|오후|저녁|밤|아침)?\s*(\d{1,2})\s*(?:시(?:\s*(\d{1,2})\s*분|\s*(반))?|:(\d{2}))/);
+if(day&&tm){
+let h=+tm[2],m=+(tm[3]||tm[5]||(tm[4]?30:0));
+if(/오후|저녁|밤/.test(tm[1]||'')&&h<12)h+=12;
+if(/오전|아침/.test(tm[1]||'')&&h===12)h=0;
+if(h>=0&&h<24&&m<60&&(tm[1]||h>12||tm[5]!==undefined||h===0)){
+let time=day+'T'+pad(h)+':'+pad(m);
+if(!isNaN(new Date(time+'Z'))&&new Date(time+'Z').toISOString().slice(0,16)===time){result.time=time;result.work=production(time,state.lead)}
+}}
+return result
+}
+function newConsult(raw='',name='',channel='네이버 톡톡'){
+modal('새 상담 등록',`<div class="formgrid">
+<div class="field"><span>고객명 또는 별칭</span><input id="newName" value="${esc(name)}" placeholder="예: 김하늘"></div>
+<div class="field"><span>접수 채널</span><select id="newChannel">${selectOptions(channels,channel,null)}</select></div>
+<div class="field full"><span>고객 주문 원문</span><textarea id="newRaw" rows="7" placeholder="고객이 보내온 메시지나 전화 상담 내용을 입력하세요.">${esc(raw)}</textarea></div>
+</div>
+<div class="between mt"><button class="btn soft sm" onclick="$('newRaw').value=sample">예시 주문 불러오기</button><small>한국어 규칙 기반 항목 추출</small></div>
+<div class="notice">상품, 금액, 색상, 꽃 종류, 수령 일정, 카드 여부를 추출합니다. 모호한 조건은 직원이 확인해 주세요.</div>
+<button class="btn mt" style="width:100%" onclick="registerConsult()">주문 조건 추출 및 상담 등록 →</button>`,true)
+}
+function registerConsult(){
+let raw=$('newRaw').value.trim();if(!raw)return toast('상담 내용을 입력해 주세요.');
+createConsult(raw,$('newName').value.trim()||'미지정 고객',$('newChannel').value)
+}
+function createConsult(raw,name,channel){
+let o={id:'FL-'+String(++state.seq).padStart(4,'0'),name,channel,raw,created:ktime(),status:'상담 중',product:'',budget:0,color:'',flower:'',method:'',time:'',work:'',card:'',address:'',memo:'',count:0,messages:[{mine:false,text:raw}],...extract(raw)};
+state.consults.unshift(o);save();render();openConsult(o.id)
+}
+function openConsult(cid){
+let orig=state.consults.find(x=>x.id===cid);if(!orig)return;
+if(orig.status!=='상담 중'){showOrder(cid);return}
+draft=clone(orig);
+modal(`<span style="color:#668573;font-size:14px">${esc(cid)}</span>　${esc(draft.name)} 상담`,`
+<div class="consult">
+<section>
+<div class="between"><h3>상담 대화</h3><span class="tag gray">${esc(draft.channel)}</span></div>
+<div class="chat" id="chat"></div>
+<div class="field mt"><span>고객 추가 답변</span><textarea id="msg" rows="3" placeholder="예: 분홍색으로 변경해 주세요. 내일 오후 4시에 픽업할게요."></textarea></div>
+<button class="btn outline mt" style="width:100%" onclick="addMessage()">추가 답변에서 조건 반영</button>
+<h3 class="mt mb">추천 상담 답변</h3>
+<div id="reply" class="reply"></div>
+<div class="flex wrap mt"><button class="btn soft sm" onclick="copyReply()">답변 복사</button><button class="btn outline sm" onclick="recordReply()">상담에 답변 기록</button></div>
+<p class="sub mt">실제 고객에게 자동 발송되지 않습니다. 복사해서 사용하세요.</p>
+</section>
+<section>
+<div id="judgment"></div>
+<div class="between mb"><h3>주문 조건</h3><span class="tag">원문 추출 · 직접 수정 가능</span></div>
+<div id="fields"></div>
+<div class="notice" id="missing"></div>
+<div class="flex mt"><button class="btn outline" onclick="saveConsult()">상담 저장</button><button class="btn" style="flex:1" id="confirmBtn" onclick="confirmOrder()">주문 확정 및 재고 차감</button></div>
+</section></div>`);
+drawChat();drawFields();judge()
+}
+function drawChat(){
+$('chat').innerHTML=draft.messages.map(m=>`<div class="bubble ${m.mine?'mine':''}"><small style="color:${m.mine?'#bcd8c9':'#788d80'}">${m.mine?'매장':esc(draft.name)}</small><br>${esc(m.text)}</div>`).join('');
+$('chat').scrollTop=$('chat').scrollHeight
+}
+function field(k,label,type='text',extra=''){
+return `<div class="field ${['memo','card','address'].includes(k)?'full':''}"><span>${label}</span><input id="f_${k}" type="${type}" value="${esc(draft[k]||'')}" ${extra} oninput="updateField('${k}',this.value)"></div>`
+}
+function choice(k,label,list,ph){
+return `<div class="field"><span>${label}</span><select id="f_${k}" onchange="updateField('${k}',this.value)">${selectOptions(list,draft[k],ph)}</select></div>`
+}
+function drawFields(){
+$('fields').innerHTML=`<div class="formgrid">
+${choice('product','상품 종류',products,'상품 선택')}
+${field('budget','주문 금액 (원)','number','min="1" step="1000"')}
+${choice('color','희망 색상',Object.keys(palette),'색상 선택')}
+<div class="field"><span>꽃 종류 (비우면 혼합)</span><input list="flowerList" value="${esc(draft.flower)}" placeholder="예: 장미" oninput="updateField('flower',this.value)"><datalist id="flowerList">${[...new Set(state.stock.map(s=>s.flower))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
+${choice('method','수령 방법',['픽업','배달'],'수령 방법 선택')}
+${field('count','필요 송이 수 (비우면 자동)','number','min="1" step="1" placeholder="자동 계산"')}
+${field('time','수령 일시','datetime-local')}
+${field('work','제작 시작 일시','datetime-local')}
+<div class="field full" id="addressField" style="display:${draft.method==='배달'?'flex':'none'}"><span>배달 주소</span><input value="${esc(draft.address)}" oninput="updateField('address',this.value)"></div>
+${field('card','카드 문구 (필요 없으면 ‘없음’)','text','placeholder="예: 생일 축하해!"')}
+${field('memo','매장 메모','text','placeholder="포장 방법, 연락처 등"')}
+</div>`
+}
+function updateField(k,v){
+draft[k]=['budget','count'].includes(k)?Number(v):v;
+if(k==='time'){draft.work=production(v,state.lead);$('f_work').value=draft.work}
+if(k==='method')$('addressField').style.display=v==='배달'?'flex':'none';
+judge()
+}
+function alternative(c){draft.color=c;drawFields();judge();toast(c+' 색상을 적용했습니다. 고객 동의 후 확정하세요.')}
+function judge(){
+if(!draft)return;
+let p=plan(draft),m=missing(draft);
+let ready=!!(draft.color&&p.required);
+let enough=ready&&p.left===0;
+let alts=Object.keys(palette).filter(c=>c!==draft.color&&p.required>0&&plan(draft,c).left===0);
+let validCount=Number.isSafeInteger(draft.count)&&draft.count>=0;
+let timeOK=draft.time>=ktime()&&draft.work<=draft.time;
+let status=!ready?'주문 조건 확인 필요':enough?'현재 재고가 충분합니다':'재고가 '+p.left+'송이 부족합니다';
+$('judgment').innerHTML=`<div class="checkpanel ${!enough?'lack':''}">
+<div class="between"><h3>재고 판단</h3><span class="tag ${enough?'':'warn'}">${enough?'제작 가능':'확인 필요'}</span></div>
+<div class="big mt">${status}</div>
+${ready?`<p>${dot(draft.color)}${esc(draft.color)} ${esc(draft.flower||'혼합')} · 보유 <b>${p.available}송이</b> / 필요 <b>${p.required}송이</b></p>
+<div class="sub" style="margin:7px 0">${p.items.map(s=>esc(s.flower)+' '+s.qty+'송이').join(' + ')||'일치하는 재고 없음'}</div>`:'<p>상품, 예산과 희망 색상을 확인해 주세요.</p>'}
+${ready&&!enough?`<div class="mt"><b>가능한 대체 색상</b><br>${alts.map(c=>`<button class="chip" onclick="alternative('${c}')">${dot(c)}${c} ${plan(draft,c).available}송이</button>`).join('')||'<small>같은 조건의 대체 색상이 없습니다.</small>'}</div>`:''}
+${enough?`<div class="sub mt">차감 예정: ${p.take.map(s=>esc(s.flower)+' '+s.qty+'송이').join(' · ')}</div>`:''}
+</div>`;
+let problems=[];
+if(m.length)problems.push('추가 확인: '+m.join(', '));
+if(draft.time&&draft.time<ktime())problems.push('수령 일시가 지났습니다.');
+if(draft.time&&draft.work>draft.time)problems.push('제작 시작이 수령 시간보다 늦습니다.');
+if(!validCount)problems.push('송이 수는 양의 정수로 입력하세요.');
+$('missing').className='notice'+(problems.length?' warn':'');
+$('missing').textContent=problems.join(' / ')||'주문 조건 입력 완료 · 고객 동의와 제작 일정을 확인하세요.';
+$('confirmBtn').disabled=!enough||!!problems.length||!timeOK;
+let reply='안녕하세요, 플레라플레로입니다. ';
+if(ready&&!enough){
+reply+=`요청하신 ${draft.color} ${draft.flower||'꽃'}은 현재 ${p.available}송이만 준비되어 있어 ${money(draft.budget)} ${draft.product}에 필요한 ${p.required}송이보다 ${p.left}송이가 부족합니다. `;
+reply+=alts.length?`${alts.join(', ')} 색상으로는 제작이 가능한데 변경해 드려도 괜찮으실까요? `:'다른 꽃 종류나 예산으로 변경을 도와드릴까요? ';
+}
+if(m.length)reply+=m.filter(x=>x!=='제작 일시').length?`${m.filter(x=>x!=='제작 일시').join(', ')}을(를) 알려주시면 안내해 드리겠습니다.`:'';
+else if(enough&&timeOK)reply+=`${draft.color} ${draft.flower||'혼합 꽃'} ${draft.product}, ${money(draft.budget)}, ${pretty(draft.time)} ${draft.method}으로 준비 가능합니다. 카드 문구는 ${draft.card==='없음'?'없이 준비':draft.card+'로 작성'}할 예정입니다. 이 내용으로 확정해 드릴까요?`;
+else if(!timeOK)reply+='수령 가능하신 일정을 다시 알려주시겠어요?';
+$('reply').textContent=reply
+}
+function addMessage(){
+let t=$('msg').value.trim();if(!t)return toast('추가 답변을 입력하세요.');
+draft.messages.push({mine:false,text:t});
+Object.assign(draft,extract(t));
+if(/혼합|꽃\s*종류.{0,4}상관없/.test(t))draft.flower='';
+$('msg').value='';drawChat();drawFields();judge()
+}
+async function copyReply(){
+let t=$('reply').textContent;
+try{await navigator.clipboard.writeText(t);toast('답변을 복사했습니다.')}catch(e){let r=document.createRange();r.selectNodeContents($('reply'));let s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('선택된 답변을 복사해 주세요.')}
+}
+function recordReply(){draft.messages.push({mine:true,text:$('reply').textContent});drawChat();saveDraft();toast('상담 기록에 저장했습니다.')}
+function saveDraft(){
+let i=state.consults.findIndex(o=>o.id===draft.id&&o.status==='상담 중');
+if(i<0)return false;
+state.consults[i]=clone(draft);save();return true
+}
+function saveConsult(){if(saveDraft()){closeModal();render();toast('상담 내용을 저장했습니다.')}else toast('이미 처리된 상담입니다.')}
+async function locked(fn){
+if(navigator.locks?.request)return navigator.locks.request('fleur-geek-order',fn);
+return fn()
+}
+let processing=false;
+async function confirmOrder(){
+if(processing||!draft)return;
+let o=clone(draft);processing=true;$('confirmBtn').disabled=true;
+try{
+await locked(()=>{
+let latest=load();if(latest&&latest.revision>=state.revision)state=latest;
+let orig=state.consults.find(x=>x.id===o.id);
+if(!orig||orig.status!=='상담 중'||state.orders.some(x=>x.id===o.id)){
+closeModal();render();toast('이미 처리된 주문입니다.');return
+}
+let p=plan(o);
+if(missing(o).length||p.left||!p.required||o.time<ktime()||o.work>o.time||!Number.isSafeInteger(o.count)||o.count<0){
+judge();toast('재고와 주문 조건을 다시 확인해 주세요.');return
+}
+for(let t of p.take){let s=state.stock.find(x=>x.id===t.id);if(!s||s.qty<t.qty){judge();toast('재고가 변경됐습니다.');return}}
+for(let t of p.take)state.stock.find(x=>x.id===t.id).qty-=t.qty;
+o.status='주문 확정';o.confirmed=ktime();o.used=p.take;
+Object.assign(orig,clone(o));state.orders.unshift(o);
+save();closeModal();page='ledger';render();toast('✓ 주문 확정 · '+p.required+'송이 차감 · 장부 기록 완료')
+})
+}finally{processing=false;if(draft)judge()}
+}
+function stockPage(){
+return `<div class="panel mb"><div class="between panelhead"><div><h2>꽃 재고 관리</h2><p class="sub">색상과 품종별 실제 사용 가능한 수량을 등록하세요.</p></div><button class="btn" onclick="addStock()">＋ 재고 입고</button></div>
+<div class="tablewrap"><table><thead><tr><th>색상</th><th>꽃 종류</th><th>보유 수량</th><th>상태</th><th>수량 조정</th></tr></thead><tbody>
+${state.stock.map(s=>`<tr><td>${dot(s.color)}${esc(s.color)}</td><td><b>${esc(s.flower)}</b></td><td>${s.qty}송이</td><td><span class="tag ${s.qty===0?'red':s.qty<5?'warn':''}">${s.qty===0?'소진':s.qty<5?'소량':'보유'}</span></td><td><div class="flex"><input type="number" min="0" step="1" value="${s.qty}" id="q_${s.id}"><button class="btn soft sm" onclick="changeStock('${s.id}')">저장</button></div></td></tr>`).join('')}
+</tbody></table></div></div>
+<div class="dashboard"><div class="panel"><h2>상품별 제작 기준</h2><p class="sub mb">5만원 기준 송이 수입니다. 예산에 비례하여 올림 계산합니다. 한 송이 상품은 1송이 고정입니다.</p>
+<div class="formgrid">${products.filter(p=>p!=='한 송이').map((p,i)=>`<div class="field"><span>${p} (송이)</span><input type="number" min="1" id="rule${i}" value="${state.rules[p]}"></div>`).join('')}
+<div class="field"><span>기본 제작 소요 시간 (분)</span><input type="number" min="1" id="lead" value="${state.lead}"></div></div><button class="btn mt" onclick="saveRules()">제작 기준 저장</button></div>
+<div class="panel"><h2>색상별 가용 재고</h2>${bars()}</div></div>`
+}
+function addStock(){
+modal('꽃 재고 입고',`<div class="formgrid"><div class="field"><span>색상</span><select id="sc">${selectOptions(Object.keys(palette),'노랑',null)}</select></div><div class="field"><span>꽃 종류</span><input id="sf" placeholder="장미"></div><div class="field full"><span>입고 수량 (송이)</span><input type="number" min="1" step="1" id="sq" value="10"></div></div>
+<div class="notice">동일한 색상과 꽃 종류가 있으면 기존 재고에 더해집니다.</div><button class="btn mt" style="width:100%" onclick="submitStock()">입고 등록</button>`,true)
+}
+function submitStock(){
+let color=$('sc').value,flower=$('sf').value.trim(),qty=Number($('sq').value);
+if(!flower||!Number.isSafeInteger(qty)||qty<1||qty>1000000)return toast('꽃 종류와 입고 수량을 확인하세요.');
+let s=state.stock.find(s=>s.color===color&&s.flower===flower);
+if(s)s.qty+=qty;else state.stock.push({id:id(),color,flower,qty});
+save();closeModal();render();toast('입고 등록 완료')
+}
+function changeStock(sid){
+let q=Number($('q_'+sid).value);
+if($('q_'+sid).value===''||!Number.isSafeInteger(q)||q<0||q>1000000)return toast('0 이상의 정수를 입력하세요.');
+let s=state.stock.find(x=>x.id===sid);if(!s)return;
+s.qty=q;save();render();toast('재고 수량을 수정했습니다.')
+}
+function saveRules(){
+let a=[0,1,2].map(i=>Number($('rule'+i).value)),l=Number($('lead').value);
+if([...a,l].some(n=>!Number.isSafeInteger(n)||n<1||n>10000))return toast('제작 기준은 1 이상 10000 이하의 정수입니다.');
+a.forEach((n,i)=>state.rules[products[i]]=n);state.lead=l;save();toast('제작 기준을 저장했습니다.')
+}
+function ledgerPage(){
+return `<div class="panel"><div class="between panelhead"><div><h2>주문 장부</h2><p class="sub">확정 주문의 제작 및 수령 일정을 관리합니다.</p></div><button class="btn outline" onclick="exportCSV()">↓ 장부 CSV</button></div>
+<div class="flex wrap mb"><input type="date" style="width:auto" id="ledgerDate" onchange="filterLedger()"><select style="width:auto" id="ledgerStatus" onchange="filterLedger()">${selectOptions(['주문 확정','제작 중','제작 완료','전달 완료','취소'],'','전체 상태')}</select><button class="btn soft sm" onclick="render()">전체 보기</button></div>
+<div id="ledgerList">${orderTable(state.orders)}</div></div>`
+}
+function filterLedger(){
+let d=$('ledgerDate').value,s=$('ledgerStatus').value;
+$('ledgerList').innerHTML=orderTable(state.orders.filter(o=>(!d||o.time.startsWith(d))&&(!s||o.status===s)))
+}
+function orderTable(list){
+if(!list.length)return '<div class="empty">아직 해당 주문이 없습니다.<br>상담에서 주문을 확정하면 이곳에 표시됩니다.</div>';
+return `<div class="tablewrap"><table><thead><tr><th>상담 번호 / 고객</th><th>상품 구성</th><th>금액</th><th>제작 시작</th><th>수령 일정</th><th>상태</th><th></th></tr></thead><tbody>${[...list].sort((a,b)=>a.time.localeCompare(b.time)).map(o=>`<tr><td><b>${esc(o.name)}</b><br><small>${esc(o.id)}</small></td><td>${dot(o.color)}${esc(o.color)} ${esc(o.product)}<br><small>${esc(o.flower||'혼합')} · ${o.used.reduce((n,x)=>n+x.qty,0)}송이</small></td><td><b>${money(o.budget)}</b></td><td>${esc(pretty(o.work))}</td><td>${esc(pretty(o.time))}<br><small>${esc(o.method)}</small></td><td>${statusTag(o)}</td><td><button class="btn outline sm" onclick="showOrder('${o.id}')">상세</button></td></tr>`).join('')}</tbody></table></div>`
+}
+function showOrder(cid){
+let o=state.orders.find(x=>x.id===cid);if(!o)return toast('주문을 찾을 수 없습니다.');
+modal('주문 상세 · '+esc(o.id),`<div class="between mb"><h2>${esc(o.name)} 고객님</h2>${statusTag(o)}</div>
+<div class="formgrid">${[['상품',o.color+' '+o.product],['금액',money(o.budget)],['제작 일시',pretty(o.work)],['수령 일시',pretty(o.time)],['수령 방법',o.method],['카드 문구',o.card],['배달 주소',o.address||'-'],['매장 메모',o.memo||'-']].map(([k,v])=>`<div class="field"><span>${k}</span><b style="overflow-wrap:anywhere">${esc(v)}</b></div>`).join('')}</div>
+<div class="notice"><b>${o.status==='취소'?'복원한 재고':'사용한 재고'}</b><br>${o.used.map(s=>`${esc(s.color)} ${esc(s.flower)} ${s.qty}송이`).join(' · ')}</div>
+<div class="mt reply">${esc(o.raw)}</div>
+${o.status!=='취소'?`<div class="field mt"><span>주문 진행 상태</span><select id="orderStatus">${selectOptions(['주문 확정','제작 중','제작 완료','전달 완료'],o.status,null)}</select></div><div class="between mt">${o.status!=='전달 완료'?`<button class="btn danger" onclick="askCancel('${o.id}')">주문 취소 및 재고 복원</button>`:''}<button class="btn" onclick="changeOrder('${o.id}')">상태 저장</button></div>`:''}`,true)
+}
+function changeOrder(cid){
+let status=$('orderStatus').value;
+let o=state.orders.find(o=>o.id===cid);if(!o||o.status==='취소')return;
+o.status=status;let c=state.consults.find(o=>o.id===cid);if(c)c.status=status;
+save();closeModal();render();toast('상태를 저장했습니다.')
+}
+function askCancel(cid){
+modal('주문을 취소하시겠습니까?',`<p>주문을 취소하고 차감했던 꽃 수량을 전부 재고에 복원합니다.</p><div class="notice warn">이미 제작에 사용하여 다시 판매할 수 없는 꽃은 복원 후 재고 관리에서 실제 수량으로 수정해 주세요.</div><div class="between mt"><button class="btn outline" onclick="showOrder('${cid}')">돌아가기</button><button class="btn danger" onclick="cancelOrder('${cid}')">취소 확정</button></div>`,true)
+}
+async function cancelOrder(cid){
+await locked(()=>{
+let latest=load();if(latest&&latest.revision>=state.revision)state=latest;
+let o=state.orders.find(x=>x.id===cid);if(!o||['취소','전달 완료'].includes(o.status)){closeModal();render();return toast('취소할 수 없는 주문입니다.')}
+for(let s of o.used){let a=state.stock.find(x=>x.id===s.id);if(a)a.qty+=s.qty;else state.stock.push(clone(s))}
+o.status='취소';let c=state.consults.find(x=>x.id===cid);if(c)c.status='취소';
+save();closeModal();render();toast('주문 취소 및 재고 복원 완료')
+})
+}
+function phonePage(){
+return `<div class="dashboard"><div class="panel"><div class="panelhead"><h2>전화 녹음 접수</h2><p class="sub">통화 녹음을 재생하고 전사문을 확인한 후 상담으로 등록하세요.</p></div>
+<div class="upload"><div class="flex mb">${iconWrap('phone')}<b>통화 녹음 파일</b></div><input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg" onchange="audioLoad(this)"><p class="sub mt">MP3 · M4A · WAV 등 브라우저 지원 형식</p><audio controls id="audio" ${voiceURL?'src="'+esc(voiceURL)+'"':''}></audio></div>
+<div class="field mt"><span>고객명 또는 별칭</span><input id="voiceName" value="${esc(voiceName)}" placeholder="전화 고객"></div>
+<div class="field mt"><span>통화 전사문 / 상담 메모</span><textarea rows="8" id="voiceText" placeholder="녹음을 들으며 내용을 입력하거나 전사문을 붙여 넣으세요.">${esc(voiceText)}</textarea></div>
+<div class="between mt"><button class="btn soft" onclick="$('voiceText').value=phoneSample">예시 전사문 불러오기</button><button class="btn" onclick="recordPhone()">전화 상담으로 기록 →</button></div></div>
+<div class="stack"><div class="panel"><h2>전화 주문 처리 순서</h2>
+${['녹음 파일 선택 및 재생','통화 내용 입력 또는 전사문 붙여넣기','주문 조건 자동 추출','직원 확인 후 주문 확정'].map((s,i)=>`<div class="listrow"><div class="avatar">${i+1}</div><b>${s}</b></div>`).join('')}</div>
+<div class="panel"><h3>음성 인식 안내</h3><div class="notice warn">이 기본 버전은 녹음 재생 및 전사문 입력을 지원합니다. 녹음 파일 자체를 자동 전사하는 Whisper 모델은 아직 연결되지 않았습니다.</div><p class="sub mt">녹음 파일은 외부 서버로 업로드하지 않으며, 주문 장부에는 입력한 텍스트만 저장합니다.</p></div></div></div>`
+}
+function iconWrap(k){return `<div class="ico" style="width:24px;height:24px">${icon(k)}</div>`}
+function audioLoad(f){
+if(!f.files[0])return;if(voiceURL)URL.revokeObjectURL(voiceURL);
+voiceURL=URL.createObjectURL(f.files[0]);$('audio').src=voiceURL
+}
+function recordPhone(){
+let text=$('voiceText').value.trim(),name=$('voiceName').value.trim()||'전화 고객';
+if(!text)return toast('전사문을 입력해 주세요.');
+voiceText='';voiceName='';if(voiceURL){URL.revokeObjectURL(voiceURL);voiceURL=''}
+page='home';createConsult(text,name,'전화')
+}
+function channelPage(){
+return `<div class="panel mb"><h2>상담 채널 관리</h2><p class="sub">고객 주문 접수 경로를 구분하여 한곳에서 관리합니다.</p><div class="notice warn">현재는 채널별 수동 접수 및 시연 모드입니다. 실제 카카오톡·네이버 계정과 연결되어 있지 않습니다.</div></div>
+<div class="stack">${channels.map(c=>`<div class="channel"><div class="avatar ${c==='카카오톡'?'kakao':c==='전화'?'phone':''}">${esc(c[0])}</div><div class="grow"><h3>${esc(c)}</h3><span class="sub">누적 상담 ${state.consults.filter(o=>o.channel===c).length}건</span></div><span class="tag gray">수동 접수</span><button class="btn outline sm" onclick="${c==='전화'?"go('phone')":`newConsult('','','${c}')`}">접수</button></div>`).join('')}</div>`
+}
+function chartPage(){
+let orders=state.orders.filter(o=>o.status!=='취소');
+let total=orders.reduce((n,o)=>n+o.budget,0);
+let used=orders.reduce((n,o)=>n+o.used.reduce((a,x)=>a+x.qty,0),0);
+let groups={};
+for(let o of orders)groups[o.color]=(groups[o.color]||0)+1;
+return `<div class="metrics">
+${metric('누적 확정 주문액',Math.round(total/100)/100,'만원',money(total),'chart')}
+${metric('평균 주문 금액',orders.length?Math.round(total/orders.length).toLocaleString('ko-KR'):0,'원','확정 주문 기준','ledger')}
+${metric('주문 전환율',state.consults.length?Math.round(orders.length/state.consults.length*100):0,'%','취소 제외','check')}
+${metric('사용 꽃 수량',used,'송이','확정 주문 기준','stock')}</div>
+<div class="dashboard"><div class="panel"><h2>채널별 상담 및 주문</h2>
+<div class="tablewrap mt"><table><thead><tr><th>채널</th><th>상담</th><th>확정</th><th>주문 금액</th></tr></thead><tbody>
+${channels.map(c=>{let a=orders.filter(o=>o.channel===c);return `<tr><td>${c}</td><td>${state.consults.filter(o=>o.channel===c).length}건</td><td>${a.length}건</td><td>${money(a.reduce((n,o)=>n+o.budget,0))}</td></tr>`}).join('')}
+</tbody></table></div></div><div class="panel"><h2>주문 색상 선호도</h2>${Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="stockbar"><div class="between"><b>${dot(c)}${esc(c)}</b><span>${n}건</span></div><div class="bar"><div style="width:${n/orders.length*100}%;background:${palette[c]}"></div></div></div>`).join('')||'<div class="empty">확정 주문이 없습니다.</div>'}</div></div>
+<div class="notice">이 금액은 결제 내역이 아닌 취소를 제외한 주문 금액입니다. 실제 매출 및 정산 자료와 다를 수 있습니다.</div>`
+}
+function download(name,text,type){
+let blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)
+}
+function exportData(){download('FleurGeek-백업-'+dateStr()+'.json',JSON.stringify(state,null,2),'application/json;charset=utf-8')}
+function exportSource(){download('FleurGeek-MVP.html',sourceCode,'text/html;charset=utf-8')}
+function exportCSV(){
+let header=['주문번호','고객명','채널','상품','색상','꽃 종류','주문금액','제작일시','수령일시','방법','배달주소','카드문구','상태','사용재고','메모'];
+let rows=state.orders.map(o=>[o.id,o.name,o.channel,o.product,o.color,o.flower||'혼합',o.budget,pretty(o.work),pretty(o.time),o.method,o.address,o.card,o.status,o.used.map(s=>s.flower+' '+s.qty+'송이').join(' / '),o.memo]);
+let encode=x=>{let t=String(x??'');if(/^[\s]*[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+download('FleurGeek-주문장부-'+dateStr()+'.csv','\ufeff'+[header,...rows].map(r=>r.map(encode).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+}
+function backupPage(){
+return `<div class="panel mb"><h2>내 프로그램 보관하기</h2><p class="sub mt">공용 계정이나 특정 AI 서비스가 없어도 다시 실행할 수 있도록 프로그램과 데이터를 각각 보관하세요.</p>
+<div class="notice"><b>현재 저장 방식</b>　${persistent?'이 브라우저의 로컬 저장소':'임시 메모리'}<br>상담 ${state.consults.length}건 · 주문 ${state.orders.length}건 · 재고 ${state.stock.length}품목</div>
+<div class="flex wrap mt"><button class="btn" onclick="exportSource()">↓ 프로그램 원본 HTML</button><button class="btn soft" onclick="exportData()">↓ 전체 데이터 JSON</button><button class="btn outline" onclick="exportCSV()">↓ 장부 CSV</button></div>
+<div class="notice warn">HTML은 프로그램 소스이고 JSON은 현재 주문·재고 데이터입니다. 둘 다 별도로 보관하세요. 브라우저 기록 삭제나 다른 기기 사용 시 데이터가 자동 이전되지 않습니다. 미리보기 환경에서 다운로드가 차단될 경우 코드 전체를 복사해 HTML 파일로 저장하세요.</div></div>
+<div class="panel mb"><h2>데이터 복원</h2><p class="sub mt">이 프로그램에서 내려받은 JSON 백업을 선택합니다. 현재 데이터는 백업 내용으로 교체됩니다.</p><input class="mt" type="file" id="restoreFile" accept=".json,application/json"><button class="btn outline mt" onclick="restoreData()">백업 불러오기</button></div>
+<div class="panel"><h2>시연 데이터 관리</h2><p class="sub mt">보고서의 가상 주문과 재고 조건으로 다시 시작하거나, 빈 장부로 시작할 수 있습니다.</p><div class="flex wrap mt"><button class="btn danger" onclick="resetAsk(false)">시연 데이터 초기화</button><button class="btn outline" onclick="resetAsk(true)">빈 매장으로 시작</button></div></div>
+<div class="notice">버전 1.0 · 독립 실행형 웹 MVP<br>네트워크 요청 없이 동작합니다. 실제 고객 정보는 안전한 개인 기기에서만 관리하세요.</div>`
+}
+function validData(x){
+let safe=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]+$/.test(s);
+let validItem=s=>s&&safe(s.id)&&Object.hasOwn(palette,s.color)&&typeof s.flower==='string'&&Number.isSafeInteger(s.qty)&&s.qty>=0;
+let validOrder=o=>o&&safe(o.id)&&Array.isArray(o.messages)&&o.messages.every(m=>m&&typeof m.text==='string')&&typeof o.name==='string'&&typeof o.raw==='string'&&typeof o.time==='string'&&typeof o.work==='string'&&typeof o.card==='string'&&typeof o.address==='string'&&Number.isFinite(o.budget)&&(!o.color||Object.hasOwn(palette,o.color));
+return x&&x.version===1&&Number.isSafeInteger(x.seq)&&x.seq>=0&&Number.isSafeInteger(x.lead)&&x.lead>0&&x.rules&&products.every(p=>Number.isSafeInteger(x.rules[p])&&x.rules[p]>0)&&Array.isArray(x.stock)&&x.stock.every(validItem)&&Array.isArray(x.consults)&&x.consults.every(validOrder)&&Array.isArray(x.orders)&&x.orders.every(o=>validOrder(o)&&Array.isArray(o.used)&&o.used.every(validItem))&&new Set(x.stock.map(s=>s.id)).size===x.stock.length&&new Set(x.consults.map(o=>o.id)).size===x.consults.length&&new Set(x.orders.map(o=>o.id)).size===x.orders.length
+}
+let restoreCandidate=null;
+async function restoreData(){
+let file=$('restoreFile').files[0];if(!file)return toast('백업 파일을 선택하세요.');
+try{
+let x=JSON.parse(await file.text());
+if(!validData(x))throw Error();
+restoreCandidate=x;
+modal('백업 복원 확인',`<p>상담 ${x.consults.length}건, 주문 ${x.orders.length}건, 재고 ${x.stock.length}품목으로 현재 데이터가 교체됩니다.</p><div class="notice warn">기존 데이터가 필요하면 복원 전에 먼저 백업하세요.</div><div class="between mt"><button class="btn outline" onclick="closeModal()">취소</button><button class="btn" onclick="applyRestore()">복원하기</button></div>`,true)
+}catch(e){toast('올바른 꽃주문 통역사 백업 파일이 아닙니다.')}
+}
+function applyRestore(){
+if(!restoreCandidate)return;let rev=state.revision;state=restoreCandidate;state.revision=rev;restoreCandidate=null;save();go('home');toast('백업 데이터 복원 완료')
+}
+function resetAsk(empty){
+modal('초기화 확인',`<p>현재 주문과 재고를 모두 지우고 ${empty?'빈 매장':'기본 시연 데이터'}으로 시작합니다.</p><div class="notice warn">백업하지 않은 데이터는 되돌릴 수 없습니다.</div><div class="between mt"><button class="btn outline" onclick="closeModal()">취소</button><button class="btn danger" onclick="resetData(${empty})">초기화 확인</button></div>`,true)
+}
+function resetData(empty){
+let rev=state.revision;state=seed();state.revision=rev;
+if(empty){state.consults=[];state.stock=[];state.seq=0}
+save();go('home');toast('초기화했습니다.')
+}
+window.addEventListener('storage',e=>{
+if(e.key!==key||!e.newValue)return;
+try{let x=JSON.parse(e.newValue);if(!validData(x))return;state=x;render();if(draft)judge();toast('다른 탭에서 데이터가 변경되었습니다.')}catch(err){}
+});
+render();
+</script>
+</body>
+</html>
